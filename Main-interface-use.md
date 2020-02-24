@@ -28,6 +28,38 @@ var json = jsoniter.ConfigCompatibleWithStandardLibrary
 b, err := json.Marshal(t1)
 if err == nil{
    fmt.Println(string(b))
+}
+```
+### func UnmarshalFromString(str string, v interface{}) error
+// UnmarshalFromString is a convenient method to read from string instead of []byte
+```
+var json = jsoniter.ConfigCompatibleWithStandardLibrary
+s, err := json.MarshalToString(t1)
+if err == nil{
+   fmt.Println(s)
+   // {"Id":100,"Name":"Allen","EmbedStruct":{"EmbedMap":{"key1":"value1"},"EmbedArray":[200,300]}}
+}
+```
+### MarshalIndent(v interface{}, prefix, indent string) ([]byte, error)
+// MarshalIndent same as json.MarshalIndent. Prefix is not supported.
+```
+b, err := c.MarshalIndent(t1, "", "  ")
+if err == nil{
+   fmt.Println(string(b))
+   //{
+   //  "Id": 100,
+   //  "Name": "Allen",
+   //  "EmbedStruct": {
+   //    "EmbedMap": {
+   //      "key1": "value1"
+   //    },
+   //    "EmbedArray": [
+   //      200,
+   //      300
+   //    ]
+   //  }
+   //}
+}
 ```
 ### func Unmarshal(data []byte, v interface{}) error
 // Unmarshal parses the JSON-encoded data and stores the result in the value pointed to by v.
@@ -40,4 +72,5 @@ if err == nil{
    // {2 M {map[k1:v1] [1 2]}}
 }
 ```
+### 
 
