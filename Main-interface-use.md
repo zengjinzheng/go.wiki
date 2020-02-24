@@ -89,6 +89,7 @@ eg:
       // {2 M {map[k1:v1] [1 2]}}
    }
 ```
+## Encoder/Decoder basic use
 ### NewEncoder(writer io.Writer) *Encoder
 //Instead of a json/encoding Decoder, an Decoder is returned
 ```
