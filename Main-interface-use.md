@@ -71,7 +71,7 @@ if err == nil{
 
 
 // Unmarshal parses the JSON-encoded data and stores the result in the value pointed to by v.
-### func Unmarshal(data []byte, v interface{}) error
+func Unmarshal(data []byte, v interface{}) error
 
 eg:
    t2 := testStruct1{}
@@ -105,7 +105,7 @@ eg:
 
 
 //Encode encode interface{} as JSON to io.Writer
-### Encode(val interface{}) error
+Encode(val interface{}) error
 
 eg:
    var json = jsoniter.ConfigCompatibleWithStandardLibrary
