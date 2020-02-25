@@ -1,7 +1,6 @@
 ## IndentionStep 简单应用
 ```
 ```
-
 ## MarshalFloatWith6Digits 简单应用
 ```
 package main
@@ -29,9 +28,24 @@ if err == nil{
 ```
 ```
 ## UseNumber 简单应用
-将数字反序列化成json.Number，即数字对应的字符串类型
 ```
+package main
+
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+//逻辑值为true时起作用
+json := jsoniter.Config{UseNumber: true}.Froze()
+
+//将数字反序列化成json.Number
+str, err := json.UnmarshalFromString("123", &obj))
+var obj interface{}
+if err == nil{
+   fmt.Println(obj)
+} 
 ```
+输出：json.Number("123")
 ## DisallowUnknownFields 简单应用
 指定反序列化时如果遇到未知字段时是否进行报错
 ```
@@ -39,7 +53,25 @@ if err == nil{
 ## TagKey 简单应用
 指定序列化时，key使用什么tag来指定key的定制序列化字符串，默认的TagKey为"json"
 ```
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+type TestObject struct {
+  Field string `orm:"field"`
+}
+
+//使用orm来指定key的定制序列化字符串
+json := jsoniter.Config{TagKey: "orm"}.Froze()
+
+//指定序列化时，key使用orm来指定key的定制序列化字符串
+str, err := json.MarshalToString(TestObject{"hello"})
+if err == nil{
+   fmt.Println(str)
+} 
 ```
+输出：{"field":"hello"}
 ## OnlyTaggedField 简单应用
 指定序列化时，是否只有打了Tag的字段才进行序列化
 ```
