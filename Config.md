@@ -5,6 +5,8 @@ ConfigCompatibleWithStandardLibrary和ConfigFastest，也可以自己定义一�
 ## IndentionStep 简单应用
 指定序列化输出的缩进空格数
 ```go
+package main
+
 import (
         "fmt"
 	"github.com/json-iterator/go"
@@ -119,10 +121,31 @@ if err == nil{
 ## DisallowUnknownFields 简单应用
 指定反序列化时如果遇到未知字段时是否进行报错
 ```go
+package main
+
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+type TestObject struct{}
+var obj TestObject
+decoder := jsoniter.NewDecoder(bytes.NewBufferString(`{"field1":100}`))
+// 指定反序列化时如果遇到未知字段时报错
+decoder.DisallowUnknownFields()
+if decoder.Decode(&obj) == false{
+   fmt.Println("报错")
+}
+else{
+  fmt.Println(“不报错”)
+}
 ```
+输出：报错
 ## TagKey 简单应用
 指定序列化时，key使用什么tag来指定key的定制序列化字符串，默认的TagKey为"json"
 ```go
+package main
+
 import (
         "fmt"
 	"github.com/json-iterator/go"
@@ -143,6 +166,8 @@ if err == nil{
 ## OnlyTaggedField 简单应用
 指定序列化时，是否只有打了Tag的字段才进行序列化
 ```go
+package main
+
 import (
         "fmt"
 	"github.com/json-iterator/go"
