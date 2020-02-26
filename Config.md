@@ -1,3 +1,7 @@
+   创建某个序列化/反序列化配置对应的API，jsoniter中内置了三种配置，分别为ConfigDefault、
+ConfigCompatibleWithStandardLibrary和ConfigFastest，也可以自己定义一个Config，用来定
+制自己的序列化/反序列化配置。序列化/反序列化接口API通过调用Config的Frozen()方法得到。如
+果直接调用jsoniter包的序列化/反序列化等接口，实际上是使用了ConfigDefault配置的接口。
 ## IndentionStep 简单应用
 指定序列化输出的缩进空格数
 ```go
