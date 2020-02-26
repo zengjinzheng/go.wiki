@@ -1,8 +1,10 @@
 ## IndentionStep 简单应用
-```
+指定序列化输出的缩进空格数
+```go
 ```
 ## MarshalFloatWith6Digits 简单应用
-```
+使浮点数序列化时保留6位小数
+```go
 package main
 
 import (
@@ -12,7 +14,6 @@ import (
 //逻辑值为true时起作用
 json := jsoniter.Config{MarshalFloatWith6Digits: true}.Froze()
 
-//使浮点数序列化时保留6位小数
 str, err := json.MarshalToString(float32(1.23456789))
 if err == nil{
    fmt.Println(str)
@@ -28,17 +29,18 @@ if err == nil{
 ```
 ```
 ## UseNumber 简单应用
-```
+将数字反序列化成json.Number，即数字对应的字符串类型
+```go
 package main
 
 import (
         "fmt"
+        "encoding/json"
 	"github.com/json-iterator/go"
 )
 //逻辑值为true时起作用
 json := jsoniter.Config{UseNumber: true}.Froze()
 
-//将数字反序列化成json.Number
 str, err := json.UnmarshalFromString("123", &obj))
 var obj interface{}
 if err == nil{
@@ -48,11 +50,11 @@ if err == nil{
 输出：json.Number("123")
 ## DisallowUnknownFields 简单应用
 指定反序列化时如果遇到未知字段时是否进行报错
-```
+```go
 ```
 ## TagKey 简单应用
 指定序列化时，key使用什么tag来指定key的定制序列化字符串，默认的TagKey为"json"
-```
+```go
 import (
         "fmt"
 	"github.com/json-iterator/go"
@@ -64,8 +66,6 @@ type TestObject struct {
 
 //使用orm来指定key的定制序列化字符串
 json := jsoniter.Config{TagKey: "orm"}.Froze()
-
-//指定序列化时，key使用orm来指定key的定制序列化字符串
 str, err := json.MarshalToString(TestObject{"hello"})
 if err == nil{
    fmt.Println(str)
@@ -74,8 +74,33 @@ if err == nil{
 输出：{"field":"hello"}
 ## OnlyTaggedField 简单应用
 指定序列化时，是否只有打了Tag的字段才进行序列化
+```go
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+obj := onlyTaggedFieldStruct{
+    A:      "a",
+    B:      "b",
+    FSimpl: F{G: "g", H: "h"},
+    ISimpl: I{J: "j", K: "k"},
+    FPtr:   &F{G: "g", H: "h"},
+    IPtr:   &I{J: "j", K: "k"},
+    F:      F{G: "g", H: "h"},
+    I:      &I{J: "j", K: "k"},
+}
+//OnlyTaggedField逻辑值为true时起作用
+output, err := jsoniter.Config{OnlyTaggedField: true}.Froze().Marshal(obj)
+if err == nil{
+   m := make(map[string]interface{})
+   err = jsoniter.Unmarshal(output, &m)
+   if err == nil{
+      fmt.Println(m)
+   }
+}
 ```
-```
+输出：map[string]interface {}{"a":"a", "f_ptr":map[string]interface {}{"g":"g"}, "f_simpl":map[string]interface {}{"g":"g"}, "g":"g", "j":"j"}
 ## ValidateJsonRawMessage 简单应用
 指定是否开启原始JSON字符串序列化时的校验支持
 ```
