@@ -1,7 +1,23 @@
 ## IndentionStep 简单应用
 指定序列化输出的缩进空格数
 ```go
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+buf := &bytes.Buffer{}
+//指定序列化输出的缩进2个空格数
+stream := jsoniter.NewStream(jsoniter.Config{IndentionStep: 2}.Froze(), buf, 4096)
+stream.WriteArrayStart()
+stream.WriteInt(1)
+stream.WriteMore()
+stream.WriteInt(2)
+stream.WriteArrayEnd()
+stream.Flush()
+fmt.Println(buf.String())
 ```
+输出："[\n  1,\n  2\n]"
 ## MarshalFloatWith6Digits 简单应用
 使浮点数序列化时保留6位小数
 ```go
