@@ -38,12 +38,60 @@ if err == nil{
 输出：1.234568
 ## EscapeHTML 简单应用
 指定序列化时是否对HTML进行转义处理
+```go
+package main
+
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+buf := &bytes.Buffer{}
+encoder := jsoniter.NewEncoder(buf)
+//指定序列化时对HTML进行转义处理
+encoder.SetEscapeHTML(false)
+encoder.Encode([]int{1})
+fmt.Println(buf.String())
 ```
-```
+输出："[1]\n"
 ## SortMapKeys 简单应用
 指定序列化输出时是否按照Key排序
+```go
+package main
+
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+
+type CustomEncoderAttachmentTestStruct struct {
+	Value int32 `json:"value"`
+}
+
+type CustomEncoderAttachmentTestStructEncoder struct {}
+
+func (c *CustomEncoderAttachmentTestStructEncoder) Encode(ptr unsafe.Pointer, stream *jsoniter.Stream) {
+	attachVal, ok := stream.Attachment.(int)
+	stream.WriteRaw(`"`)
+	stream.WriteRaw(fmt.Sprintf("%t %d", ok, attachVal))
+	stream.WriteRaw(`"`)
+}
+
+func (c *CustomEncoderAttachmentTestStructEncoder) IsEmpty(ptr unsafe.Pointer) bool {
+	return false
+}
+
+jsoniter.RegisterTypeEncoder("test.CustomEncoderAttachmentTestStruct", &CustomEncoderAttachmentTestStructEncoder{})
+expectedValue := 17
+buf := &bytes.Buffer{}
+stream := jsoniter.NewStream(jsoniter.Config{SortMapKeys: true}.Froze(), buf, 4096)
+stream.Attachment = expectedValue
+val := map[string]CustomEncoderAttachmentTestStruct{"a": {}}
+stream.WriteVal(val)
+stream.Flush()
+fmt.Println(buf.String())
 ```
-```
+输出："{\"a\":\"true 17\"}
 ## UseNumber 简单应用
 将数字反序列化成json.Number，即数字对应的字符串类型
 ```go
@@ -119,7 +167,8 @@ if err == nil{
 输出：map[string]interface {}{"a":"a", "f_ptr":map[string]interface {}{"g":"g"}, "f_simpl":map[string]interface {}{"g":"g"}, "g":"g", "j":"j"}
 ## ValidateJsonRawMessage 简单应用
 指定是否开启原始JSON字符串序列化时的校验支持
-```
+```go
+
 ```
 ## ObjectFieldMustBeSimpleString 简单应用
 设置该选项后，将假定对象的字段都是简单字符串，不处理转义
@@ -128,4 +177,5 @@ if err == nil{
 ## CaseSensitive 简单应用
 反序列化时，是否开启大小写敏感
 ```
+
 ```
