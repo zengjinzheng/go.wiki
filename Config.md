@@ -25,7 +25,7 @@ fmt.Println(buf.String())
 ```
 输出："[\n  1,\n  2\n]"
 ## MarshalFloatWith6Digits 简单应用
-使浮点数序列化时保留6位小数
+使浮点数序列化时是否保留6位小数
 ```go
 package main
 
@@ -33,7 +33,7 @@ import (
         "fmt"
 	"github.com/json-iterator/go"
 )
-//逻辑值为true时起作用
+//使浮点数序列化时保留6位小数
 json := jsoniter.Config{MarshalFloatWith6Digits: true}.Froze()
 
 str, err := json.MarshalToString(float32(1.23456789))
@@ -54,7 +54,7 @@ import (
 
 buf := &bytes.Buffer{}
 encoder := jsoniter.NewEncoder(buf)
-//指定序列化时对HTML进行转义处理
+//指定序列化时不对HTML进行转义处理
 encoder.SetEscapeHTML(false)
 encoder.Encode([]int{1})
 fmt.Println(buf.String())
@@ -90,6 +90,7 @@ func (c *CustomEncoderAttachmentTestStructEncoder) IsEmpty(ptr unsafe.Pointer) b
 jsoniter.RegisterTypeEncoder("test.CustomEncoderAttachmentTestStruct", &CustomEncoderAttachmentTestStructEncoder{})
 expectedValue := 17
 buf := &bytes.Buffer{}
+//指定序列化输出时按照Key排序
 stream := jsoniter.NewStream(jsoniter.Config{SortMapKeys: true}.Froze(), buf, 4096)
 stream.Attachment = expectedValue
 val := map[string]CustomEncoderAttachmentTestStruct{"a": {}}
@@ -183,7 +184,7 @@ obj := onlyTaggedFieldStruct{
     F:      F{G: "g", H: "h"},
     I:      &I{J: "j", K: "k"},
 }
-//OnlyTaggedField逻辑值为true时起作用
+//设置只有打了Tag的字段才进行序列化
 output, err := jsoniter.Config{OnlyTaggedField: true}.Froze().Marshal(obj)
 if err == nil{
    m := make(map[string]interface{})
@@ -205,6 +206,39 @@ if err == nil{
 ```
 ## CaseSensitive 简单应用
 反序列化时，是否开启大小写敏感
-```
+```go
+package main
 
+import (
+        "fmt"
+	"github.com/json-iterator/go"
+)
+	
+type caseSensitiveStruct struct {
+  A string `json:"a"`
+  B string `json:"b,omitempty"`
+ C *C     `json:"C,omitempty"`
+}
+
+t1 := testStruct1{
+	input:          `{"A":"foo","B":"bar"}`,
+	expectedOutput: `{"a":"foo","b":"bar"}`,
+       //开启大小写敏感
+	caseSensitive:  true,
+      }
+
+val := caseSensitiveStruct{}
+err := jsoniter.Config{CaseSensitive: t1.caseSensitive}.Froze().UnmarshalFromString(t1.input, &val)
+if err == Nil{
+   output, err := jsoniter.MarshalToString(val)
+   if err == Nil{
+      if t1.expectedOutput == output{
+         fmt.Println("大小写不敏感")      
+      }
+      else{
+        fmt.Println("大小写敏感")
+      }
+   }
+}
 ```
+输出：大小写敏感
